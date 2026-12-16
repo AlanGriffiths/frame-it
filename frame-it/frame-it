@@ -33,4 +33,6 @@ if [ "$(snapctl get osk)" == "enable" ]; then
 fi
 
 WAYLAND_DISPLAY="${wayland_display}" SDL_VIDEODRIVER=wayland QT_QPA_PLATFORM=wayland GDK_BACKEND=wayland $@
+status=$?
 kill %1
+exit $status
