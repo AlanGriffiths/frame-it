@@ -56,5 +56,6 @@ if [ "$(snapctl get osk)" == "enable" ]; then
 fi
 
 DISPLAY="${x11_display}" SDL_VIDEODRIVER=x11 QT_QPA_PLATFORM=xcb GDK_BACKEND=x11 $@
+status=$?
 kill %2; wait %2; kill %1
-exit 0
+exit $status
